@@ -245,12 +245,30 @@
         };
 
         layer_4 {
-            display-name = "SETTING";
+            display-name = "SETTING"; // T = MAPLE 層の入/切 (/長押し -> P長押し -> T)
             bindings = <
-                &studio_bt  &none  &none  &none  &none                          &bt BT_SEL 0  &bt BT_SEL 1    &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4
+                &studio_bt  &none  &none  &none  &tog 5                         &bt BT_SEL 0  &bt BT_SEL 1    &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4
                 &kp LCTRL   &ccfg C_CPI_DN  &ccfg C_CPI_UP  &ccfg C_SAVE  &ccfg C_SCALE_TOG      &bt BT_CLR    &bt BT_CLR_ALL  &none         &none         &none
                 &kp LSHIFT  &none  &none  &none  &none      &none    &none      &bootloader   &none           &none         &none         &none
                             &trans &trans &trans &trans     &trans   &trans     &trans        &trans
+            >;
+            sensor-bindings =
+                <&enc_kp C_VOL_DN C_VOL_UP>,
+                <&enc_kp C_VOL_DN C_VOL_UP>;
+        };
+
+        // ゲーム用のトグル層。長押しの修飾と層切替を外し、押した瞬間に素のキーを出す。
+        // 既存の層番号と Studio の保存内容を崩さないよう末尾に置く。
+        // / と P と T の位置は &trans で BASE/NAV/SETTING へ素通しし、
+        // ゲーム中も入る時と同じ / 長押し -> P 長押し -> T で抜けられるようにする。
+        // 矢印は K O L - の位置 (中段の逆T)。Win キーは誤爆防止で Ctrl に替える。
+        layer_5 {
+            display-name = "MAPLE";
+            bindings = <
+                &kp Q    &kp W  &kp E  &kp R  &trans                                    &kp Y  &kp U  &kp I      &kp UP    &trans
+                &kp A    &kp S  &kp D  &kp F  &kp G                                     &kp H  &kp J  &kp LEFT   &kp DOWN  &kp RIGHT
+                &kp Z    &kp X  &kp C  &kp V  &kp B     &mkp MB1     &mkp MB2           &kp N  &kp M  &kp COMMA  &kp DOT   &trans
+                         &kp ESC  &kp LCTRL  &kp SPACE  &kp TAB  &kp ENTER    &kp BSPC  &kp DEL  &kp RSHIFT
             >;
             sensor-bindings =
                 <&enc_kp C_VOL_DN C_VOL_UP>,
