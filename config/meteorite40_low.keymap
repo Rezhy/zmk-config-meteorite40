@@ -261,14 +261,14 @@
         // 既存の層番号と Studio の保存内容を崩さないよう末尾に置く。
         // / と P と T の位置は &trans で BASE/NAV/SETTING へ素通しし、
         // ゲーム中も入る時と同じ / 長押し -> P 長押し -> T で抜けられるようにする。
-        // 矢印は K O L - の位置 (中段の逆T)。Win キーは誤爆防止で Ctrl に替える。
+        // 矢印は置かない (移動はゲーム側で K O L - に割り当てる)。Win キーは誤爆防止で Ctrl に替える。
         layer_5 {
             display-name = "MAPLE";
             bindings = <
-                &kp Q    &kp W  &kp E  &kp R  &trans                                    &kp Y  &kp U  &kp I      &kp UP    &trans
-                &kp A    &kp S  &kp D  &kp F  &kp G                                     &kp H  &kp J  &kp LEFT   &kp DOWN  &kp RIGHT
+                &kp Q    &kp W  &kp E  &kp R  &trans                                    &kp Y  &kp U  &kp I      &kp O     &trans
+                &kp A    &kp S  &kp D  &kp F  &kp G                                     &kp H  &kp J  &kp K      &kp L     &kp MINUS
                 &kp Z    &kp X  &kp C  &kp V  &kp B     &mkp MB1     &mkp MB2           &kp N  &kp M  &kp COMMA  &kp DOT   &trans
-                         &kp ESC  &kp LCTRL  &kp SPACE  &kp TAB  &kp ENTER    &kp BSPC  &kp DEL  &kp RSHIFT
+                         &kp ESC  &kp LCTRL  &kp SPACE  &kp LSHIFT  &kp ENTER    &kp BSPC  &kp DEL  &kp END
             >;
             sensor-bindings =
                 <&enc_kp C_VOL_DN C_VOL_UP>,
